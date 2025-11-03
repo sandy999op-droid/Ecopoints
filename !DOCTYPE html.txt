@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoPoints – Agaram Public School</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #e9f7ec;
+      color: #1b4332;
+    }
+    header {
+      background: linear-gradient(90deg, #2d6a4f, #40916c);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #95d5b2;
+      padding: 10px;
+    }
+    nav a {
+      color: #1b4332;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 600;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .container {
+      padding: 20px;
+      text-align: center;
+    }
+    .btn {
+      background: #52b788;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    .btn:hover {
+      background: #40916c;
+    }
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      margin: 20px auto;
+      width: 80%;
+      max-width: 500px;
+    }
+    footer {
+      background: #1b4332;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    🌿 EcoPoints – Smart Recycle Reward System <br />
+    Agaram Public School – Class 11-B
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#login">Login</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#store">Store</a>
+    <a href="#leaderboard">Leaderboard</a>
+  </nav>
+
+  <div class="container" id="home">
+    <div class="card">
+      <h2>Welcome to EcoPoints</h2>
+      <p>
+        This system rewards students for recycling! Scan your garbage, earn
+        EcoPoints, and redeem them for cool items in the school store.
+      </p>
+      <button class="btn" onclick="alert('Login to start earning points!')">
+        Get Started
+      </button>
+    </div>
+
+    <div class="card" id="login">
+      <h2>Login</h2>
+      <input type="text" id="name" placeholder="Enter your name" /><br /><br />
+      <input type="password" id="password" placeholder="Enter password" /><br /><br />
+      <button class="btn" onclick="login()">Login</button>
+    </div>
+
+    <div class="card" id="dashboard">
+      <h2>Dashboard</h2>
+      <p>Welcome, <span id="user">Guest</span>!</p>
+      <p>Your EcoPoints: <span id="points">0</span></p>
+      <button class="btn" onclick="addPoints()">Scan Waste (Demo)</button>
+    </div>
+
+    <div class="card" id="store">
+      <h2>School Store</h2>
+      <p>Redeem your points for these items:</p>
+      <ul style="list-style:none; padding:0;">
+        <li>✏️ Pencil – 10 points</li>
+        <li>📒 Notebook – 30 points</li>
+        <li>🍫 Chocolate – 50 points</li>
+      </ul>
+    </div>
+
+    <div class="card" id="leaderboard">
+      <h2>Leaderboard</h2>
+      <ol>
+        <li>Adhav – 120 pts</li>
+        <li>Raghav – 100 pts</li>
+        <li>Vedappu Kaarthi – 90 pts</li>
+      </ol>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Agaram Public School – Class 11-B | Designed by Vedappu Kaarthi
+  </footer>
+
+  <script>
+    let points = 0;
+    function login() {
+      const name = document.getElementById("name").value;
+      if (name) {
+        document.getElementById("user").textContent = name;
+        alert("Welcome, " + name + "! Start earning EcoPoints.");
+      } else {
+        alert("Please enter your name to login.");
+      }
+    }
+    function addPoints() {
+      points += 10;
+      document.getElementById("points").textContent = points;
+      alert("+10 EcoPoints added for recycling!");
+    }
+  </script>
+</body>
+</html>
